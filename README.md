@@ -95,8 +95,21 @@ BASE=http://127.0.0.1:8080/ node tools/local-check.mjs
 
 ## 배포
 
-GitHub Pages (`main` 브랜치 루트) 로 바로 배포됩니다. 별도 빌드 단계가 없습니다.
+GitHub Pages 로 바로 배포됩니다. 빌드 단계가 없어 소스가 곧 배포본입니다.
+
+- `main` : 소스 (여기서 작업)
+- `gh-pages` : 배포 브랜치 — GitHub Pages 가 이 브랜치 루트를 서빙
+- 주소: https://yeonggyulim.github.io/brain-age-test/
 
 ```bash
-git add -A && git commit -m "..." && git push
+bash tools/deploy.sh     # main 푸시 → gh-pages 푸시 → 빌드 대기 → HTTP 200 확인
 ```
+
+> gh-pages 브랜치를 처음 푸시하면 GitHub 이 Pages 를 자동으로 켭니다(저장소 Settings → Pages 에서 Source: gh-pages / root 로 확인 가능).
+
+## 검증 기록
+
+- 채점 로직 단위 테스트 17개 통과 (`node --test test/*.test.mjs`)
+- 라이브 사이트(모바일 390×844 · 데스크톱 1440×900)에서 4단계를 실제 클릭으로 끝까지 플레이
+  - 콘솔 오류 0, 가로 스크롤 0, 결과 화면 수치·등급·레이더 차트 렌더 정상
+  - 결과 카드 PNG 저장(약 1.48MB), 텍스트 복사(클립보드 확인) 정상

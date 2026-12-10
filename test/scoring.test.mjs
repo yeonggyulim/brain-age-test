@@ -216,3 +216,14 @@ test('반올림 표시가 어긋나지 않는다', () => {
   assert.equal(r.grades.reaction, 'A');
   assert.equal(Math.round(r.metrics.reactionMs), 240);
 });
+
+test('모든 항목이 바닥이면 "약점 없음" 대신 격려 문구', () => {
+  const floor = evaluate({ reactionMs: 900, visionFinds: 0, focusSeconds: 200, timingErrorMs: 3000 });
+  assert.ok(!floor.comment.includes('약점이 없습니다'));
+  assert.ok(floor.comment.includes('한 번 더'));
+
+  // 한 항목이라도 30점 이상이면 평소의 강점/약점 문구를 쓴다
+  const normal = evaluate({ reactionMs: 280, visionFinds: 0, focusSeconds: 200, timingErrorMs: 3000 });
+  assert.ok(normal.comment.startsWith('신호가') || normal.comment.startsWith('숫자를') || normal.comment.startsWith('3초') || normal.comment.startsWith('격자'));
+  assert.ok(normal.comment.includes(normal.tag.tier));
+});

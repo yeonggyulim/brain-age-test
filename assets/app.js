@@ -876,13 +876,15 @@ function drawCard(result) {
     ctx.fillStyle = 'rgba(255,255,255,0.10)';
     roundRect(ctx, barX, barY, barW, 12, 6);
     ctx.fill();
-    const fillW = Math.max(12, (barW * result.subs[key]) / 100);
+    const fillW = result.subs[key] <= 0 ? 0 : Math.max(12, (barW * result.subs[key]) / 100);
     const barGrad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
     barGrad.addColorStop(0, '#7c5cff');
     barGrad.addColorStop(1, '#22d3ee');
-    ctx.fillStyle = barGrad;
-    roundRect(ctx, barX, barY, fillW, 12, 6);
-    ctx.fill();
+    if (fillW > 0) {
+      ctx.fillStyle = barGrad;
+      roundRect(ctx, barX, barY, fillW, 12, 6);
+      ctx.fill();
+    }
   });
 
   // 한 줄 평

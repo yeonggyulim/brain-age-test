@@ -212,6 +212,11 @@ export function commentFor(result) {
   return `${praise}. 다만 ${tease}. [${tag}]`;
 }
 
+/** 아주 낮은 기록일 때의 문구 (모두 바닥인 경우 "약점이 없다"는 어색한 말을 막는다). */
+function floorComment(result) {
+  return '오늘은 손끝도 눈도 조금 느긋했습니다. 한 번 더 하면 기록이 확 좋아지는 유형입니다.';
+}
+
 /**
  * 전체 평가.
  * @param {{reactionMs:number, visionFinds:number, focusSeconds:number, timingErrorMs:number}} m
@@ -233,7 +238,8 @@ export function evaluate(m) {
   const age = brainAge(composite);
   const result = { subs, grades, composite, brainAge: age, metrics: { ...m } };
   result.tag = ageTag(age);
-  result.comment = commentFor(result);
+  const weak = Math.max(...Object.values(subs));
+  result.comment = weak < 30 ? floorComment(result) : commentFor(result);
   return result;
 }
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="뇌 나이 측정기">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <g fill="none" stroke="#0b1020" stroke-width="3.6" stroke-linecap="round">
+    <path d="M32 14c-6-5-15-2-15 6 0 1.5.4 2.9 1.2 4.1C14.8 26 13 29 13 32.5 13 38 17 42 22 42c1.4 0 2.7-.3 3.9-.9"/>
+    <path d="M32 14c6-5 15-2 15 6 0 1.5-.4 2.9-1.2 4.1C49.2 26 51 29 51 32.5 51 38 47 42 42 42c-1.4 0-2.7-.3-3.9-.9"/>
+    <path d="M32 14v34"/>
+    <path d="M25 24h7M32 32h7M25 40h7"/>
+  </g>
+  <circle cx="32" cy="53" r="3.4" fill="#a3e635"/>
+</svg>

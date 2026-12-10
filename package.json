@@ -1,0 +1,10 @@
+{
+  "name": "brain-age-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "내 반응속도 · 뇌 나이 측정기 — 1분 4단계 미니게임으로 예상 뇌 나이를 재는 정적 웹앱",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
